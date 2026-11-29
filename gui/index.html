@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AeroGlide | Flight Simulator</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div><div class="brand">Aero<span>Glide</span> <small>FLIGHT LAB</small></div>
+      <p>ENGINE-OUT EMERGENCY LANDING SIMULATOR · GROUP 10</p></div>
+    <span class="engine">● C++ PHYSICS ENGINE</span>
+  </header>
+  <main>
+    <aside class="panel controls">
+      <h2>Flight conditions</h2>
+      <label class="preset-label" for="preset">Preset scenario</label>
+      <select id="preset"></select>
+      <p class="muted">Drag sliders or type exact values, then run the C++ simulation.</p>
+      <div id="fields"></div>
+      <button id="run" class="primary">▶ Run simulation</button>
+      <p class="disclaimer">EDUCATIONAL MODEL ONLY. Synthetic coordinates and simplified straight-line glide; not for real flight decisions.</p>
+    </aside>
+    <section class="content">
+      <div class="stats">
+        <div class="panel stat"><small>Runways evaluated</small><strong id="total">—</strong></div>
+        <div class="panel stat"><small>Eligible runways</small><strong id="feasible">—</strong></div>
+        <div class="panel stat"><small>Recommended runway</small><strong id="best">—</strong></div>
+        <div class="panel stat"><small>Bottleneck score S</small><strong id="margin">—</strong></div>
+      </div>
+      <section class="panel flight-panel">
+        <div class="panel-heading"><div><h2>Live flight-path simulation</h2><p>Top-down local coordinate view · meters · schematic</p></div><span class="live">● SIMULATION</span></div>
+        <div class="map-wrap"><canvas id="map" width="1100" height="530"></canvas>
+          <div class="map-legend"><span><i class="dot plane"></i>Aircraft</span><span><i class="dot route"></i>Glide path</span><span><i class="dot runway"></i>Runway</span><span><i class="dot obstacle"></i>Obstacle</span><span><i class="dot terrain"></i>Terrain</span></div>
+        </div>
+        <div class="playback">
+          <button id="play" class="secondary" type="button">▶ Play</button>
+          <button id="reset" class="secondary" type="button">↺ Reset</button>
+          <label for="timeline" class="sr-only">Flight time</label><input id="timeline" type="range" min="0" max="100" value="0" step="0.1">
+          <span id="clock">0.0 / 0.0 s</span>
+          <label class="speed-label" for="playSpeed">Speed</label>
+          <select id="playSpeed"><option value="5">5×</option><option value="15" selected>15×</option><option value="30">30×</option><option value="60">60×</option></select>
+        </div>
+        <div class="telemetry">
+          <div><small>Flight time</small><strong id="teleTime">0.0 s</strong></div>
+          <div><small>Altitude</small><strong id="teleAltitude">—</strong></div>
+          <div><small>X position</small><strong id="teleX">—</strong></div>
+          <div><small>Y position</small><strong id="teleY">—</strong></div>
+        </div>
+      </section>
+      <section class="panel chart-panel"><div class="panel-heading"><div><h2>Altitude vs time</h2><p>Calculated by C++ at one-second time steps</p></div></div><canvas id="altitudeChart" width="1100" height="190"></canvas></section>
+      <section class="panel"><h2>Recommended runway: key numbers</h2>
+        <div class="details">
+          <div><small>Distance to runway</small><strong id="detDistance">—</strong></div>
+          <div><small>Flight time</small><strong id="detTime">—</strong></div>
+          <div><small>Ground speed</small><strong id="detSpeed">—</strong></div>
+          <div><small>Arrival altitude</small><strong id="detAltitude">—</strong></div>
+          <div><small>Crosswind</small><strong id="detCross">—</strong></div>
+          <div><small>Tailwind (− = headwind)</small><strong id="detTail">—</strong></div>
+        </div>
+      </section>
+      <section class="panel"><h2>Runway feasibility results</h2><div class="table-wrap"><table><thead><tr><th>Airport / Runway</th><th>Decision</th><th>Bottleneck S</th><th>M_D</th><th>M_H</th><th>M_R</th><th>M_O</th><th>M_W</th><th>M_T</th><th>M_A</th><th>Reason</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+      <div id="error" role="alert"></div>
+    </section>
+  </main>
+  <script src="/script.js"></script>
+</body>
+</html>

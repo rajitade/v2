@@ -1,0 +1,2 @@
+name,x_m,y_m,altitude_m,airspeed_mps,glide_ratio,landing_speed_mps,braking_mps2,wind_speed_mps,wind_from_deg,clearance_m
+multiple_hazards,0,0,400,60,12,28,3,18,90,100

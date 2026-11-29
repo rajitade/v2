@@ -1,0 +1,5 @@
+airport,id,x_m,y_m,elevation_m,length_m,heading_deg,max_crosswind_mps,max_tailwind_mps,open
+Alpha,09,6000,0,0,900,90,15,5,1
+Bravo,09,9500,2000,0,850,90,15,5,1
+Charlie,18,3500,6000,0,1000,180,15,5,1
+Delta,09,4000,-4000,0,1200,90,15,5,0
