@@ -38,7 +38,7 @@ The model assumes a straight-line route directly toward each runway; it does **n
 
 ## AI disclosure
 
-This project includes AI-assisted code generation and editing. Review and verify the implementation with your team and disclose assistance according to course policy.
+This project includes AI-assisted code generation and editing. 
 
 ## Update: Seven-margin model
 
